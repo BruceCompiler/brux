@@ -3,11 +3,13 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-
+use anyhow::{Result, bail};
 use brux_core::ssh::{ShellCommand, ShellEvent, SshTarget, open_shell};
 use crossterm::event::{self, Event};
-use crossterm::{event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers}, terminal::{disable_raw_mode, enable_raw_mode, size}};
-use anyhow::{Result, bail};
+use crossterm::{
+    event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
+    terminal::{disable_raw_mode, enable_raw_mode, size},
+};
 
 struct RawModeGuard;
 
@@ -35,31 +37,30 @@ fn key_to_bytes_basic(key: KeyEvent) -> Option<Vec<u8>> {
             if lower.is_ascii_lowercase() {
                 Some(vec![lower as u8 - b'a' + 1])
             } else {
-                None 
+                None
             }
         }
         KeyCode::Char(c) => Some(c.to_string().into_bytes()),
         KeyCode::Enter => Some(b"\r".to_vec()),
         KeyCode::Backspace => Some(b"\x7f".to_vec()),
         KeyCode::Tab => Some(b"\t".to_vec()),
-        _ => None,         
+        _ => None,
     }
 }
 
 #[tokio::main]
 async fn main() -> Result<()> {
-
     let args: Vec<String> = std::env::args().collect();
 
     if args.len() != 5 {
         bail!("Usage: {} <host> <port> <user> <password>", args[0]);
     }
 
-    let target = SshTarget{
+    let target = SshTarget {
         host: args[1].clone(),
         port: args[2].parse()?,
         user: args[3].clone(),
-        password: args[4].clone()
+        password: args[4].clone(),
     };
 
     let (cols, rows) = size().unwrap_or((80, 24));
@@ -82,10 +83,10 @@ async fn main() -> Result<()> {
                             break;
                         }
                     }
-                    Ok(_) => {},
+                    Ok(_) => {}
                     Err(_) => break,
                 },
-                Ok(false) => {},
+                Ok(false) => {}
                 Err(_) => break,
             }
         }
@@ -106,7 +107,7 @@ async fn main() -> Result<()> {
                 stderr.flush()?;
             }
             ShellEvent::ExitStatus(code) => exit_code = Some(code),
-            ShellEvent::Closed => break
+            ShellEvent::Closed => break,
         }
     }
 

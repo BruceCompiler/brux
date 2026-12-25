@@ -1,7 +1,6 @@
-use gpui::{Context, svg, px, rgb, div, prelude::*};
+use gpui::{Context, div, prelude::*, px, rgb, svg};
 
 use crate::{app::BruxApp, theme};
-
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NavItem {
@@ -9,7 +8,7 @@ pub enum NavItem {
     Hosts,
     Sftp,
     Vault,
-    Settings
+    Settings,
 }
 
 impl NavItem {
@@ -18,7 +17,7 @@ impl NavItem {
             Self::Hosts => "Hosts",
             Self::Sftp => "Sftp",
             Self::Vault => "Vault",
-            Self::Settings => "Settings"
+            Self::Settings => "Settings",
         }
     }
 
@@ -32,16 +31,15 @@ impl NavItem {
     }
 }
 
-
 fn nav_button(
     id: &'static str,
     item: NavItem,
     active: NavItem,
-    cx: &mut Context<BruxApp>
+    cx: &mut Context<BruxApp>,
 ) -> impl IntoElement {
     let is_active = item == active;
     let indicator_color = if is_active {
-        theme::PINK 
+        theme::PINK
     } else {
         theme::BG_TITLEBAR
     };
@@ -72,7 +70,7 @@ fn nav_button(
         .text_color(rgb(fg_color))
         .cursor_pointer()
         .hover(|s| s.bg(rgb(theme::BG_HOVER)))
-        .on_click(cx.listener(move | this, _, _, cx| {
+        .on_click(cx.listener(move |this, _, _, cx| {
             this.active_nav = item;
             cx.notify();
         }))
@@ -80,16 +78,12 @@ fn nav_button(
             svg()
                 .path(item.icon_path())
                 .size(px(18.0))
-                .text_color(rgb(fg_color))
+                .text_color(rgb(fg_color)),
         )
         .child(item.label())
 }
 
-
-pub fn render_sidebar(
-    active: NavItem,
-    cx: &mut Context<BruxApp>
-) -> impl IntoElement {
+pub fn render_sidebar(active: NavItem, cx: &mut Context<BruxApp>) -> impl IntoElement {
     div()
         .flex()
         .flex_col()
@@ -106,7 +100,7 @@ pub fn render_sidebar(
                 .w_full()
                 .child(nav_button("nav-hosts", NavItem::Hosts, active, cx))
                 .child(nav_button("nav-sftp", NavItem::Sftp, active, cx))
-                .child(nav_button("nav-vault", NavItem::Vault, active, cx))
+                .child(nav_button("nav-vault", NavItem::Vault, active, cx)),
         )
         // Spacer that pins Settings to the bottom edge
         .child(div().flex_1())

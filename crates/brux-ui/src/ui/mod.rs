@@ -1,3 +1,2 @@
-pub mod titlebar;
 pub mod sidebar;
-
+pub mod titlebar;

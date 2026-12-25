@@ -1,12 +1,9 @@
-use gpui::{Window, prelude::*, px, rgb, svg, div, WindowControlArea};
+use gpui::{Window, WindowControlArea, div, prelude::*, px, rgb, svg};
 
 use crate::theme;
 
 fn control_icon(path: &'static str) -> impl IntoElement {
-    svg()
-        .path(path)
-        .size(px(14.0))
-        .text_color(rgb(theme::TEXT))
+    svg().path(path).size(px(14.0)).text_color(rgb(theme::TEXT))
 }
 
 fn logo_layer(path: &'static str, color: u32) -> impl IntoElement {
@@ -27,7 +24,6 @@ fn render_logo() -> impl IntoElement {
         .child(logo_layer("icons/logo-bar.svg", theme::ORANGE))
 }
 
-
 pub fn render_titlebar(window: &Window) -> impl IntoElement {
     let max_icon = if window.is_maximized() {
         "icons/restore.svg"
@@ -43,7 +39,7 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
         .h(px(36.0))
         .bg(rgb(theme::BG_TITLEBAR))
         .border_b_1()
-        // children elements: left drag area 
+        // children elements: left drag area
         .child(
             div()
                 .flex()
@@ -51,11 +47,11 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
                 .items_center()
                 .h_full()
                 .px(px(14.0))
-                .text_sm()      
+                .text_sm()
                 .text_color(rgb(theme::TEXT))
                 .window_control_area(WindowControlArea::Drag)
                 .child(render_logo())
-                .child("Brux")
+                .child("Brux"),
         )
         .child(
             div()
@@ -64,7 +60,7 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
                 .h_full()
                 .child(
                     div()
-                        .id("win-min")   
+                        .id("win-min")
                         .flex()
                         .items_center()
                         .justify_center()
@@ -72,11 +68,11 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
                         .h_full()
                         .hover(|s| s.bg(rgb(theme::BG_HOVER)))
                         .on_click(|_, window, _| window.minimize_window())
-                        .child(control_icon("icons/min.svg"))
+                        .child(control_icon("icons/min.svg")),
                 )
                 .child(
                     div()
-                        .id("win-max")   
+                        .id("win-max")
                         .flex()
                         .items_center()
                         .justify_center()
@@ -84,11 +80,11 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
                         .h_full()
                         .hover(|s| s.bg(rgb(theme::BG_HOVER)))
                         .window_control_area(WindowControlArea::Max)
-                        .child(control_icon(max_icon))
+                        .child(control_icon(max_icon)),
                 )
                 .child(
                     div()
-                        .id("win-close")   
+                        .id("win-close")
                         .flex()
                         .items_center()
                         .justify_center()
@@ -96,9 +92,7 @@ pub fn render_titlebar(window: &Window) -> impl IntoElement {
                         .h_full()
                         .hover(|s| s.bg(rgb(theme::BG_HOVER)))
                         .on_click(|_, _, cx| cx.quit())
-                        .child(control_icon("icons/close.svg"))
-                )
-
-
+                        .child(control_icon("icons/close.svg")),
+                ),
         )
 }

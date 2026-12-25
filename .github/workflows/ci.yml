@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches:
+      0: main
+  pull_request:
+    branches:
+      0: main
+  workflow_dispatch: null 
+jobs:
+  check-windows:
+    name: Check(windows-latest)
+    runs-on: windows-latest
+  steps:
+    0:
+      name: Checkout repository
+      uses: actions/checkout@v4
+    1:
+      name: Install Rust toolchain
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        components: rustfmt, clippy
+    2:
+      name: Cache Cargo dependencies
+      uses: Swatinem/rust-cache@v2
+    3:
+      name: Check formatting
+      run: cargo fmt --all -- --check
+    4:
+      name: Run Clippy
+      run: cargo clippy -p brux-ui -- -D warnings
+    5:
+      name: Run Test
+      run: cargo test -p brux-ui
+    6:
+      name: Build binary
+      run: cargo build -p brux-ui
+

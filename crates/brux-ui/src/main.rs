@@ -1,17 +1,15 @@
 // Hide the console window on Windows release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod app;
 mod assets;
 mod theme;
-mod app;
 mod ui;
 
 use gpui::{App, Bounds, TitlebarOptions, WindowBounds, WindowOptions, prelude::*, px, size};
 use gpui_platform::application;
 
-use assets::BruxAssets;
 use app::BruxApp;
-
-
+use assets::BruxAssets;
 
 fn main() {
     application().with_assets(BruxAssets).run(|cx: &mut App| {
@@ -32,4 +30,3 @@ fn main() {
         cx.activate(true);
     })
 }
-

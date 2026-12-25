@@ -2,7 +2,6 @@ use std::borrow::Cow;
 
 use gpui::{AssetSource, Result, SharedString};
 
-
 pub struct BruxAssets;
 
 impl AssetSource for BruxAssets {
@@ -19,17 +18,17 @@ impl AssetSource for BruxAssets {
             "icons/sftp.svg" => Some(include_bytes!("../assets/icons/sftp.svg")),
             "icons/vault.svg" => Some(include_bytes!("../assets/icons/vault.svg")),
             "icons/settings.svg" => Some(include_bytes!("../assets/icons/settings.svg")),
-          _ => None,
-       };
+            _ => None,
+        };
         Ok(bytes.map(Cow::Borrowed))
     }
 
     fn list(&self, path: &str) -> Result<Vec<SharedString>> {
         let all = [
-            "icons/min.svg", 
-            "icons/max.svg", 
-            "icons/close.svg", 
-            "icons/restore.svg", 
+            "icons/min.svg",
+            "icons/max.svg",
+            "icons/close.svg",
+            "icons/restore.svg",
             "icons/logo-left.svg",
             "icons/logo-right.svg",
             "icons/logo-bar.svg",
@@ -45,5 +44,3 @@ impl AssetSource for BruxAssets {
             .collect())
     }
 }
-
-

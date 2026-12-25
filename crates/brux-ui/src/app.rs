@@ -1,18 +1,16 @@
-
-use gpui::{Context, px, div, Window, rgb, prelude::*};
+use gpui::{Context, Window, div, prelude::*, px, rgb};
 
 use crate::theme;
 use crate::ui::sidebar::{self, NavItem};
 use crate::ui::titlebar;
 
 #[derive(Default)]
-pub struct BruxApp{
-    pub active_nav: NavItem
+pub struct BruxApp {
+    pub active_nav: NavItem,
 }
 
 impl Render for BruxApp {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-
         let active = self.active_nav;
         let placeholder = format!("brux-ui :: {}", active.label().to_lowercase());
 
@@ -21,11 +19,11 @@ impl Render for BruxApp {
             .flex_col()
             .size_full()
             .bg(rgb(theme::BG_BASE))
-            // Fixed top titlebar 
+            // Fixed top titlebar
             .child(titlebar::render_titlebar(window))
-            // Body: Fixed left rail + flexible main content 
+            // Body: Fixed left rail + flexible main content
             .child(
-                div() 
+                div()
                     .flex()
                     .flex_row()
                     .flex_1()
@@ -33,7 +31,7 @@ impl Render for BruxApp {
                     .min_h_0()
                     .child(sidebar::render_sidebar(active, cx))
                     .child(
-                        div() 
+                        div()
                             .flex()
                             .flex_1()
                             .items_center()
@@ -46,9 +44,9 @@ impl Render for BruxApp {
                                     .border_1()
                                     .border_color(rgb(theme::CYAN))
                                     .text_color(rgb(theme::TEXT))
-                                    .child(placeholder)
-                            )
-                    )
+                                    .child(placeholder),
+                            ),
+                    ),
             )
     }
 }
