@@ -10,6 +10,37 @@ on:
   workflow_dispatch: null 
 
 jobs:
+
+  build-glibc228:
+    name: Build (glibc 2.28 / debian:buster)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build brux-ui in debian:buster container
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work debian:buster bash -euxc '
+            sed -i "s|deb.debian.org|archive.debian.org|g; s|security.debian.org|archive.debian.org|g; /buster-updates/d" /etc/apt/sources.list
+            apt-get -o Acquire::Check-Valid-Until=false update
+            apt-get install -y --no-install-recommends \
+              curl ca-certificates build-essential pkg-config git \
+              libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev \
+              libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+              libwayland-dev libvulkan-dev libx11-dev
+            curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+            export PATH="$HOME/.cargo/bin:$PATH"
+            cargo build --release -p brux-ui
+            tar -czf /work/brux-ui-glibc2.28-x86_64.tar.gz -C /work/target/release brux-ui
+          '
+
+      - name: Upload glibc 2.28 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: brux-ui-glibc2.28-x86_64
+          path: brux-ui-glibc2.28-x86_64.tar.gz
+
   check-windows:
     name: Check(${{ matrix.os }})
     runs-on: ${{ matrix.os }}
