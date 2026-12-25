@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/brux-core",
+    "crates/brux-cli",
+    "crates/brux-ui"
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

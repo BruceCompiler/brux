@@ -1,0 +1,10 @@
+[package]
+name = "brux-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+brux-core = { version = "0.1.0", path = "../brux-core" }
+crossterm = "0.29.0"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros"] }
