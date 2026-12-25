@@ -11,27 +11,27 @@ jobs:
   check-windows:
     name: Check(windows-latest)
     runs-on: windows-latest
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Install Rust toolchain
-      uses: dtolnay/rust-toolchain@stable
-      with:
-        components: rustfmt, clippy
-    
-    - name: Cache Cargo dependencies
-      uses: Swatinem/rust-cache@v2
-    
-    - name: Check formatting
-      run: cargo fmt --all -- --check
-    
-    - name: Run Clippy
-      run: cargo clippy -p brux-ui -- -D warnings
-    
-    - name: Run Test
-      run: cargo test -p brux-ui
-    
-    - name: Build binary
-      run: cargo build -p brux-ui
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+      
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      
+      - name: Run Clippy
+        run: cargo clippy -p brux-ui -- -D warnings
+      
+      - name: Run Test
+        run: cargo test -p brux-ui
+      
+      - name: Build binary
+        run: cargo build -p brux-ui
 
